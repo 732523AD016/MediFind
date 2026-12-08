@@ -1,18 +1,18 @@
-﻿import { useEffect } from 'react';
+import { useEffect } from 'react';
 import './index.css';
-import './app.css';
+import './App.css';
 
 const MARKUP = `
 <div class="blob b1"></div><div class="blob b2"></div>
-<header><a class="brand" href="#">＋ MediFind</a><nav><button id="theme" class="ghost" aria-label="Toggle theme">◐</button><span id="who"></span><button id="authBtn" class="btn sm">Login</button></nav></header>
+<header><a class="brand" href="#">+ MediFind</a><nav><button id="theme" class="ghost" aria-label="Toggle theme">?</button><span id="who"></span><button id="authBtn" class="btn sm">Login</button></nav></header>
 <main>
-<section class="hero"><span class="fl" style="left:8%;top:18%">💊</span><span class="fl" style="right:10%;top:30%;animation-delay:-3s">➕</span><span class="fl" style="left:18%;bottom:8%;animation-delay:-5s">🧪</span><span class="fl" style="right:20%;bottom:12%;animation-delay:-2s">🩺</span>
+<section class="hero"><span class="fl" style="left:8%;top:18%">??</span><span class="fl" style="right:10%;top:30%;animation-delay:-3s">?</span><span class="fl" style="left:18%;bottom:8%;animation-delay:-5s">??</span><span class="fl" style="right:20%;bottom:12%;animation-delay:-2s">??</span>
 <p class="pill">Medicine finder · Real pharmacy locations (OpenStreetMap) · DEMO stock</p>
 <h1>Find any medicine,<br><span class="grad">at pharmacies near you.</span></h1>
 <p class="sub">Typo-tolerant search with price, stock state and freshness. Try: <i>dolo near Erode</i></p>
 <form id="sf" class="search"><input id="q" list="sg" placeholder="Medicine, e.g. paracetmol 500 mg" autocomplete="off" required aria-label="Medicine name"><datalist id="sg"></datalist>
 <input id="place" placeholder="City / PIN / area" aria-label="Location" autocomplete="off"><select id="rad" aria-label="Radius"><option value="1">1 km</option><option value="3">3 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="25">25 km</option></select><button class="btn" type="submit">Search</button></form>
-<div class="opts"><button id="geo" type="button" class="ghost">📍 Use my location</button><span id="locl">Type a place, or share location</span></div>
+<div class="opts"><button id="geo" type="button" class="ghost">?? Use my location</button><span id="locl">Type a place, or share location</span></div>
 <div class="chips" id="recent"></div>
 <div class="chips"><button class="chip" data-s="Dolo|Erode">Dolo · Erode</button><button class="chip" data-s="Amoxicillin|Chennai">Amoxicillin · Chennai</button><button class="chip" data-s="Metformin 500 mg|Coimbatore">Metformin · Coimbatore</button></div>
 <div class="stats"><div class="card"><div class="stat" data-count="medicines">0</div><div class="meta">medicines in catalogue</div></div><div class="card"><div class="stat" data-count="pharmacies">0</div><div class="meta">demo pharmacies</div></div><div class="card"><div class="stat" data-count="listings">0</div><div class="meta">demo stock listings</div></div></div></section>
@@ -28,7 +28,7 @@ const MARKUP = `
 <div class="row"><button class="btn sm" id="pv" type="button">Preview</button><button class="btn sm" id="im" type="button">Import valid rows</button></div><div id="csvr"></div></section>
 <section id="admin" class="hidden card reveal on"><h2>Admin dashboard</h2><div id="stats" class="stats"></div><h3>Pharmacies</h3><div id="apharm"></div><h3>Audit log</h3><div id="alog"></div></section>
 <section class="steps"><h2 class="reveal">How it works</h2><div class="feats"><div class="card reveal"><h3>1 · Search</h3><p>Type a medicine and a place. Typos are fine.</p></div><div class="card reveal"><h3>2 · Compare</h3><p>See pharmacies, stock state, listed price and freshness.</p></div><div class="card reveal"><h3>3 · Confirm</h3><p>Call or send an enquiry before travelling.</p></div></div></section>
-<section class="feats"><div class="card reveal"><h3>🔎 Fuzzy search</h3><p>Typos, brand and generic names, strength matching.</p></div><div class="card reveal"><h3>⏱ Freshness engine</h3><p>Stock older than 24h is never shown as confirmed.</p></div><div class="card reveal"><h3>🗺 Map and distance</h3><p>Straight-line distance, labelled honestly.</p></div><div class="card reveal"><h3>🛡 Safe by design</h3><p>No diagnosis, no dosage advice, no auto-substitution.</p></div></section>
+<section class="feats"><div class="card reveal"><h3>?? Fuzzy search</h3><p>Typos, brand and generic names, strength matching.</p></div><div class="card reveal"><h3>? Freshness engine</h3><p>Stock older than 24h is never shown as confirmed.</p></div><div class="card reveal"><h3>?? Map and distance</h3><p>Straight-line distance, labelled honestly.</p></div><div class="card reveal"><h3>?? Safe by design</h3><p>No diagnosis, no dosage advice, no auto-substitution.</p></div></section>
 </main>
 <footer>MediFind is a discovery tool, not medical advice. In an emergency call your local emergency number (India: 112). Ask a pharmacist before substituting medicines. Rx medicines need a valid prescription.</footer>
 <dialog id="dlg"><form id="af"><h3 id="at">Login</h3><input id="an" placeholder="Name" class="hidden" minlength="2"><input id="ae" type="email" placeholder="Email" required><input id="ap" type="password" placeholder="Password (8+ chars)" minlength="8" required>
@@ -163,14 +163,14 @@ function boot() {
     e.preventDefault(); $('#res').classList.remove('hidden');
     $('#list').innerHTML = '<div class="skel"></div>'.repeat(3);
     const p = new URLSearchParams({ q: $('#q').value, lat: loc.lat, lng: loc.lng, radius: $('#rad').value, sort: $('#srt').value, inStock: $('#stk').checked ? 1 : 0 });
-    try { const d = await api('/api/inventory/search?' + p); render(d); } catch (err) { $('#list').innerHTML = `<div class="card">⚠ ${esc(err.message)}</div>`; }
+    try { const d = await api('/api/inventory/search?' + p); render(d); } catch (err) { $('#list').innerHTML = `<div class="card">? ${esc(err.message)}</div>`; }
   };
   function render(d) {
     const rs = d.results;
     $('#list').innerHTML = (rs.length ? '' : '<div class="card">No results in this radius. Try a larger radius or another spelling.</div>') +
       rs.map((r, i) => `<article class="card" style="animation-delay:${i * 60}ms"><div class="row" style="justify-content:space-between;margin:0"><h3>${esc(r.medicine.name)} ${esc(r.medicine.strength)} <small class="meta">${esc(r.medicine.form)} · ${esc(r.medicine.rx)}</small></h3><span class="badge ${r.status}">${LBL[r.status]}</span></div>
       <div><b>${esc(r.pharmacy.name)}</b> <span class="meta">${esc(r.pharmacy.address)} · ${esc(r.pharmacy.hours)}</span></div>
-      <div class="meta">₹${r.price} listed · verified ${ago(r.lastVerifiedAt)} · ${r.distanceKm != null ? '≈' + r.distanceKm + ' km straight-line' : ''} · ${esc(r.source)}</div>
+      <div class="meta">?${r.price} listed · verified ${ago(r.lastVerifiedAt)} · ${r.distanceKm != null ? '˜' + r.distanceKm + ' km straight-line' : ''} · ${esc(r.source)}</div>
       ${r.approximate ? '<div class="warn">Approximate name match. Check the medicine carefully.</div>' : ''}${r.medicine.rx === 'Rx' ? '<div class="warn">Prescription required.</div>' : ''}
       <div class="why">Ranking: ${esc(r.why)}</div>
       <div class="row"><a class="lk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${r.pharmacy.lat},${r.pharmacy.lng}">Directions</a><a class="lk" href="tel:${esc(r.pharmacy.phone)}">Call</a><button class="ghost" data-r="${esc(r.id)}">Report wrong stock</button></div></article>`).join('') +
@@ -234,13 +234,13 @@ function boot() {
   }
   const TT = { NETWORK: 'Cannot reach server', NOT_JSON: 'Wrong server', TIMEOUT: 'Server timeout', INVALID_INPUT: 'Check your input', LOCATION_NOT_FOUND: 'Location not found' };
   function showErr(e) {
-    $('#meds').innerHTML = ''; $('#list').innerHTML = `<div class="card err"><h3>⚠ ${esc(TT[e.code] || 'Server problem')}</h3><p>${esc(e.message)}</p><div class="row"><button class="btn sm" id="retry">Retry</button></div><pre id="dg" class="meta">Running diagnostics…</pre></div>`;
+    $('#meds').innerHTML = ''; $('#list').innerHTML = `<div class="card err"><h3>? ${esc(TT[e.code] || 'Server problem')}</h3><p>${esc(e.message)}</p><div class="row"><button class="btn sm" id="retry">Retry</button></div><pre id="dg" class="meta">Running diagnostics…</pre></div>`;
     $('#retry').onclick = run;
     call('/api/health').then(h => $('#dg').textContent = `Diagnostics: server OK (uptime ${h.data.uptimeSec}s, store: ${h.data.database}). Error code: ${e.code}`).catch(x => $('#dg').textContent = `Diagnostics: health check failed (${x.code}). Error code: ${e.code}`);
   }
   const R = 'mf_recent', getR = () => { try { return JSON.parse(localStorage.getItem(R)) || []; } catch { return []; } };
   const saveR = t => { try { localStorage.setItem(R, JSON.stringify([t, ...getR().filter(x => x !== t)].slice(0, 5))); } catch { } showR(); };
-  const showR = () => $('#recent').innerHTML = getR().map(t => `<button class="chip" data-s="${esc(t)}|">🕘 ${esc(t)}</button>`).join('');
+  const showR = () => $('#recent').innerHTML = getR().map(t => `<button class="chip" data-s="${esc(t)}|">?? ${esc(t)}</button>`).join('');
   const prov = o => o.source === 'DEMO' ? 'DEMO DATA — not verified with this pharmacy.' : `Reported by pharmacy — last updated ${new Date(o.lastVerifiedAt).toLocaleString()}.`;
   async function run() {
     const text = $('#q').value.trim(); if (!text) return;
@@ -253,20 +253,20 @@ function boot() {
   }
   function paint2(d) {
     const L0 = d.location;
-    $('#meds').innerHTML = `<span class="meta">📍 ${esc(L0.label)} · ${L0.radius} km radius · straight-line distances</span>` + d.medicines.map(m => `<span class="chip">${esc(m.name)} ${esc(m.strength)} · ${esc(m.form)} · ${esc(m.rx)}${m.approximate ? ' · approximate match' : ''}</span>`).join('');
+    $('#meds').innerHTML = `<span class="meta">?? ${esc(L0.label)} · ${L0.radius} km radius · straight-line distances</span>` + d.medicines.map(m => `<span class="chip">${esc(m.name)} ${esc(m.strength)} · ${esc(m.form)} · ${esc(m.rx)}${m.approximate ? ' · approximate match' : ''}</span>`).join('');
     let h = d.providerError ? `<div class="warn">${esc(d.providerError.message)}</div>` : '';
-    if (!d.medicines.length) h += '<div class="card empty"><div class="big">🔍</div><h3>No medicine matched</h3><p class="meta">Check the spelling or strength. Similar names are never treated as the same medicine.</p></div>';
+    if (!d.medicines.length) h += '<div class="card empty"><div class="big">??</div><h3>No medicine matched</h3><p class="meta">Check the spelling or strength. Similar names are never treated as the same medicine.</p></div>';
     h += d.offers.map((o, i) => `<article class="card" id="c-${esc(o.id)}" style="animation-delay:${i * 50}ms"><div class="row" style="justify-content:space-between;margin:0"><h3>${esc(o.pharmacy.name)}</h3><span class="badge ${o.status}" title="${ST[o.status][0]}">${ST[o.status][1]}</span></div>
     <div><b>${esc(o.medicine.name)} ${esc(o.medicine.strength)}</b> <span class="meta">${esc(o.medicine.form)}${o.medicine.rx === 'Rx' ? ' · prescription required' : ''}</span></div>
-    <div class="price">₹${o.price} <small class="meta">listed price · ${o.source === 'DEMO' ? 'DEMO' : 'pharmacy-reported'}</small></div>
-    <div class="meta">≈ ${o.distanceKm} km straight-line · ${o.status === 'stale' ? 'Stale — not confirmed current stock. ' : ''}${esc(prov(o))}</div>
+    <div class="price">?${o.price} <small class="meta">listed price · ${o.source === 'DEMO' ? 'DEMO' : 'pharmacy-reported'}</small></div>
+    <div class="meta">˜ ${o.distanceKm} km straight-line · ${o.status === 'stale' ? 'Stale — not confirmed current stock. ' : ''}${esc(prov(o))}</div>
     ${o.approximate ? '<div class="warn">Approximate name match. Check the medicine carefully.</div>' : ''}
     <details><summary>Details</summary><p class="meta">${esc(o.pharmacy.address)} · ${esc(o.pharmacy.hours)} · ${esc(o.pharmacy.phone)}<br>Ranking: ${esc(o.why)}<br>Confirm stock and price with the pharmacy. Ask a pharmacist before any substitution.</p></details>
     <div class="row"><a class="lk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${o.pharmacy.lat},${o.pharmacy.lng}">Directions</a><button class="ghost" data-e="${esc(o.pharmacy.id)}|${esc(o.medicine.id)}">Ask to confirm</button><button class="ghost" data-r="${esc(o.id)}">Report wrong info</button></div></article>`).join('');
     if (d.places.length) h += `<h3 class="sec">Other pharmacies nearby <small class="meta">(OpenStreetMap · stock unknown)</small></h3>` + d.places.map((p, i) => `<article class="card" style="animation-delay:${i * 40}ms"><div class="row" style="justify-content:space-between;margin:0"><h3>${esc(p.name)}</h3><span class="badge unverified">Unknown</span></div>
-    <div class="meta">${esc(p.address || 'Address not listed')} · ≈ ${p.distanceKm} km straight-line${p.hours ? ' · ' + esc(p.hours) : ''}</div><div class="warn">Stock information unavailable — contact pharmacy to confirm.</div>
+    <div class="meta">${esc(p.address || 'Address not listed')} · ˜ ${p.distanceKm} km straight-line${p.hours ? ' · ' + esc(p.hours) : ''}</div><div class="warn">Stock information unavailable — contact pharmacy to confirm.</div>
     <div class="meta">Source: ${esc(p.source)} · checked ${new Date(p.checkedAt).toLocaleTimeString()}</div><div class="row">${p.phone ? `<a class="lk" href="tel:${esc(p.phone)}">${esc(p.phone)}</a>` : ''}<a class="lk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">Directions</a></div></article>`).join('');
-    if (d.medicines.length && !d.offers.length && !d.places.length) h += '<div class="card empty"><div class="big">🗺️</div><h3>No pharmacies in this radius</h3><p class="meta">Try a larger radius or enable demo stock.</p></div>';
+    if (d.medicines.length && !d.offers.length && !d.places.length) h += '<div class="card empty"><div class="big">???</div><h3>No pharmacies in this radius</h3><p class="meta">Try a larger radius or enable demo stock.</p></div>';
     h += `<p class="meta">${esc(d.notice)}</p>`; $('#list').innerHTML = h;
     document.querySelectorAll('[data-e]').forEach(b => b.onclick = async () => { const [pharmacyId, medicineId] = b.dataset.e.split('|'); try { const r = await api('/api/enquiries', { method: 'POST', body: { pharmacyId, medicineId } }); toast(r.data.message); } catch (e) { toast(e.message); } });
     document.querySelectorAll('[data-r]').forEach(b => b.onclick = async () => { const note = prompt('What is wrong with this listing?'); if (note) try { await api('/api/reports/stock', { method: 'POST', body: { inventoryId: b.dataset.r, note } }); toast('Report submitted'); } catch (e) { toast(e.message); } });
@@ -278,7 +278,7 @@ function boot() {
       map2 ||= L.map('map'); if (lay) lay.remove(); lay = L.layerGroup().addTo(map2);
       if (!map2._t) { L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors' }).addTo(map2); map2._t = 1; }
       const c = [d.location.lat, d.location.lng]; L.circle(c, { radius: d.location.radius * 1000, color: '#0fa3a3', weight: 1, fillOpacity: .05 }).addTo(lay);
-      d.offers.forEach(o => L.circleMarker([o.pharmacy.lat, o.pharmacy.lng], { radius: 9, color: '#fff', weight: 2, fillColor: COL[o.status], fillOpacity: 1 }).addTo(lay).bindPopup(`<b>${esc(o.pharmacy.name)}</b><br>${ST[o.status][1]} · ₹${o.price}`).on('click', () => document.getElementById('c-' + o.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' })));
+      d.offers.forEach(o => L.circleMarker([o.pharmacy.lat, o.pharmacy.lng], { radius: 9, color: '#fff', weight: 2, fillColor: COL[o.status], fillOpacity: 1 }).addTo(lay).bindPopup(`<b>${esc(o.pharmacy.name)}</b><br>${ST[o.status][1]} · ?${o.price}`).on('click', () => document.getElementById('c-' + o.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' })));
       d.places.forEach(p => L.circleMarker([p.lat, p.lng], { radius: 6, color: '#fff', weight: 1, fillColor: '#888', fillOpacity: 1 }).addTo(lay).bindPopup(`<b>${esc(p.name)}</b><br>Stock unknown`));
       map2.setView(c, d.location.radius > 10 ? 11 : d.location.radius > 3 ? 13 : 14); setTimeout(() => map2.invalidateSize(), 150);
     } catch { $('#map').innerHTML = '<div class="card err">Map could not be drawn. List results still work.</div>'; }
@@ -290,7 +290,7 @@ function boot() {
   $('#geo').addEventListener('click', () => { $('#place').value = ''; });
   showR();
   function count(el, to) { const t0 = performance.now(), f = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); k < 1 && requestAnimationFrame(f); }; requestAnimationFrame(f); }
-  call('/api/health').then(h => document.querySelectorAll('[data-count]').forEach(el => count(el, h.data[el.dataset.count]))).catch(e => { const b = document.createElement('div'); b.className = 'banner'; b.textContent = '⚠ ' + e.message; document.body.prepend(b); });
+  call('/api/health').then(h => document.querySelectorAll('[data-count]').forEach(el => count(el, h.data[el.dataset.count]))).catch(e => { const b = document.createElement('div'); b.className = 'banner'; b.textContent = '? ' + e.message; document.body.prepend(b); });
   addEventListener('scroll', () => document.documentElement.style.setProperty('--sp', (scrollY / (document.body.scrollHeight - innerHeight) * 100 || 0) + '%'), { passive: true });
 
   // ===== Script 4: animations / premium effects =====
@@ -331,7 +331,7 @@ function boot() {
     const st = document.querySelector('.hero .stats');
     if (st) {
       const names = ['Dolo', 'Crocin', 'Mox', 'Glycomet', 'Okacet', 'Azithral', 'Brufen', 'Pantop', 'Ecosprin', 'Atorva', 'Amlokind', 'Omez', 'Montair', 'Electral', 'Shelcal', 'Ciplox', 'Candid', 'Asthalin'];
-      const row = names.map(n => `<button class="chip" data-s="${n}|">💊 ${n}</button>`).join('');
+      const row = names.map(n => `<button class="chip" data-s="${n}|">?? ${n}</button>`).join('');
       const t = document.createElement('div'); t.className = 'ticker'; t.innerHTML = `<div class="track">${row}${row}</div>`; st.after(t);
     }
   })();
@@ -339,10 +339,10 @@ function boot() {
   // ===== Script 5: dropdowns, flow stepper, insights =====
   (() => {
     const LOCS = ['Erode', 'Chennai', 'Coimbatore', 'Madurai', 'Salem', 'Tiruppur', 'Trichy', 'Tirunelveli', 'Vellore', 'Thanjavur', 'Namakkal', 'Karur', 'Dindigul', 'Hosur', 'Pollachi', 'Bhavani', 'Perundurai', 'Kanyakumari'].map(n => ({ n, s: 'Tamil Nadu, India' }));
-    const ICON = { tablet: '💊', capsule: '💊', syrup: '🧴', cream: '🧴', powder: '🥄', inhaler: '🌬️' };
+    const ICON = { tablet: '??', capsule: '??', syrup: '??', cream: '??', powder: '??', inhaler: '???' };
     let CAT = [];
     fetch('/api/medicines').then(r => r.json()).then(d => CAT = d.data || []).catch(() => { });
-    const toItem = m => ({ main: `${m.name} ${m.strength}`, sub: `${m.form} · brands: ${m.brands.join(', ')}`, icon: ICON[m.form] || '💊', tag: m.rx === 'Rx' ? 'Rx' : 'OTC', tc: m.rx === 'Rx' ? 'rx' : 'otc', val: `${m.name} ${m.strength}` });
+    const toItem = m => ({ main: `${m.name} ${m.strength}`, sub: `${m.form} · brands: ${m.brands.join(', ')}`, icon: ICON[m.form] || '??', tag: m.rx === 'Rx' ? 'Rx' : 'OTC', tc: m.rx === 'Rx' ? 'rx' : 'otc', val: `${m.name} ${m.strength}` });
     function combo(input, o) {
       const wrap = document.createElement('div'); wrap.className = 'field ' + (o.cls || ''); input.before(wrap); wrap.append(input);
       const dd = document.createElement('div'); dd.className = 'dd hidden'; dd.setAttribute('role', 'listbox'); wrap.append(dd);
@@ -376,16 +376,16 @@ function boot() {
         if (/\s(near|in|at)\s/i.test(t)) return [];
         if (t.length < 2) return CAT.slice(0, 12).map(toItem);
         let names = []; try { names = await (await fetch('/api/medicines/suggestions?q=' + encodeURIComponent(t))).json(); } catch { }
-        const out = names.map(n => { const m = CAT.find(c => `${c.name} ${c.strength}` === n); return m ? toItem(m) : { main: n, icon: '💊', val: n }; }), tl = t.toLowerCase();
+        const out = names.map(n => { const m = CAT.find(c => `${c.name} ${c.strength}` === n); return m ? toItem(m) : { main: n, icon: '??', val: n }; }), tl = t.toLowerCase();
         CAT.forEach(m => { if (!out.some(x => x.val === `${m.name} ${m.strength}`) && (m.brands.some(b => b.toLowerCase().includes(tl)) || m.name.toLowerCase().includes(tl))) out.push(toItem(m)); });
         return out.slice(0, 12);
       }, onPick: () => place.value.trim() ? run() : place.focus()
     });
     combo(place, {
       cls: 'loc', always: true, head: (t, n) => t ? `${n} locations` : `Choose a location · ${n}`, items: async t => {
-        const tl = t.toLowerCase(), l = LOCS.filter(x => !tl || x.n.toLowerCase().includes(tl)).map(x => ({ main: x.n, sub: x.s, icon: '📍', val: x.n, tag: 'City', tc: 'otc' }));
-        const head = tl ? [] : [{ main: 'Use my current location', sub: 'Browser asks permission. Not stored.', icon: '🎯', geo: 1 }];
-        const tail = t && !l.some(x => x.val.toLowerCase() === tl) ? [{ main: `Search “${t}”`, sub: 'Any city, area or PIN code in India', icon: '🔎', val: t }] : [];
+        const tl = t.toLowerCase(), l = LOCS.filter(x => !tl || x.n.toLowerCase().includes(tl)).map(x => ({ main: x.n, sub: x.s, icon: '??', val: x.n, tag: 'City', tc: 'otc' }));
+        const head = tl ? [] : [{ main: 'Use my current location', sub: 'Browser asks permission. Not stored.', icon: '??', geo: 1 }];
+        const tail = t && !l.some(x => x.val.toLowerCase() === tl) ? [{ main: `Search “${t}”`, sub: 'Any city, area or PIN code in India', icon: '??', val: t }] : [];
         return [...head, ...l, ...tail];
       }, onPick: () => q.value.trim() ? run() : q.focus()
     });
@@ -405,7 +405,7 @@ function boot() {
       const o = d.offers, stock = o.filter(x => x.status === 'in' || x.status === 'low'), pr = stock.map(x => x.price);
       const dist = [...o.map(x => x.distanceKm), ...d.places.map(x => x.distanceKm)].sort((a, b) => a - b);
       const tile = (ic, v, lab, c) => `<div class="tile ${c}"><span class="ti">${ic}</span><b data-n="${v}">0</b><small>${lab}</small></div>`;
-      $('#diag').innerHTML = '<div class="ins">' + tile('🏥', new Set(o.map(x => x.pharmacy.id)).size + d.places.length, 'pharmacies found', 't1') + tile('✅', stock.length, 'stock listings', 't2') + tile('₹', pr.length ? Math.min(...pr) : '—', 'lowest in-stock price', 't3') + tile('📏', dist.length ? dist[0] : '—', 'km nearest', 't4') + '</div>';
+      $('#diag').innerHTML = '<div class="ins">' + tile('??', new Set(o.map(x => x.pharmacy.id)).size + d.places.length, 'pharmacies found', 't1') + tile('?', stock.length, 'stock listings', 't2') + tile('?', pr.length ? Math.min(...pr) : '—', 'lowest in-stock price', 't3') + tile('??', dist.length ? dist[0] : '—', 'km nearest', 't4') + '</div>';
       document.querySelectorAll('.tile b').forEach(b => { const v = b.dataset.n; Number.isInteger(+v) && v !== '—' ? count(b, +v) : b.textContent = v; });
       if (o[0]) document.getElementById('c-' + o[0].id)?.classList.add('best');
     }
